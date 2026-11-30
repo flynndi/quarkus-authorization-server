@@ -30,13 +30,13 @@ import io.quarkiverse.authorization.server.oidc.OidcProviderMetadataCustomizer;
 import io.quarkiverse.authorization.server.oidc.registration.OidcClientRegistrationRequestValidator;
 import io.quarkiverse.authorization.server.oidc.registration.OidcClientRegistrationValidator;
 import io.quarkiverse.authorization.server.token.OAuth2AccessToken;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 
 class OidcRegistrationCdiCompositionTest {
     @RegisterExtension
-    static final QuarkusUnitTest app = new QuarkusUnitTest()
+    static final QuarkusExtensionTest app = new QuarkusExtensionTest()
             .withApplicationRoot(
                     jar -> ClientRegistrationTestApplication.baseApplication(jar)
                             .addClasses(

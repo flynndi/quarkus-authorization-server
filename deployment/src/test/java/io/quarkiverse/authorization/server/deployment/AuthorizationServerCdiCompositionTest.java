@@ -36,13 +36,13 @@ import io.quarkiverse.authorization.server.token.OAuth2TokenClaimsContext;
 import io.quarkiverse.authorization.server.token.OAuth2TokenCustomizer;
 import io.quarkiverse.authorization.server.token.OAuth2TokenType;
 import io.quarkus.arc.Arc;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 import io.smallrye.jwt.util.KeyUtils;
 
 class AuthorizationServerCdiCompositionTest {
     @RegisterExtension
-    static final QuarkusUnitTest app = new QuarkusUnitTest()
+    static final QuarkusExtensionTest app = new QuarkusExtensionTest()
             .withApplicationRoot(
                     jar -> jar.addClasses(NativeImageResourceAssertions.class,
                             NativeImageResourceAssertions.ResourcesVerifiedBuildItem.class).addClasses(

@@ -46,7 +46,7 @@ import io.quarkiverse.authorization.server.settings.ClientSettings;
 import io.quarkiverse.authorization.server.token.OAuth2AccessToken;
 import io.quarkiverse.authorization.server.token.OAuth2RefreshToken;
 import io.quarkiverse.authorization.server.token.OAuth2TokenType;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 import io.restassured.http.Header;
 import io.restassured.http.Headers;
@@ -54,7 +54,7 @@ import io.restassured.response.Response;
 
 class OidcClientRegistrationEndpointTest {
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(ClientRegistrationTestApplication::application);
     private static final String REGISTRATION = """
             {"redirect_uris":["https://rp.example/callback"],"client_name":"Dynamic RP",

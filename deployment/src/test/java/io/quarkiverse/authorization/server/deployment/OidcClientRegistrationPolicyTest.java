@@ -40,13 +40,13 @@ import io.quarkiverse.authorization.server.runtime.token.AuthorizationServerKeyM
 import io.quarkiverse.authorization.server.token.OAuth2AccessToken;
 import io.quarkiverse.authorization.server.token.OAuth2TokenType;
 import io.quarkus.elytron.security.common.BcryptUtil;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 
 class OidcClientRegistrationPolicyTest {
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(
                     jar -> ClientRegistrationTestApplication.baseApplication(jar)
                             .addClasses(
@@ -78,7 +78,7 @@ class OidcClientRegistrationPolicyTest {
         var client = this.clients.findByClientId(clientId);
         assertEquals(Duration.ofSeconds(123), client.getTokenSettings().getAccessTokenTimeToLive());
         assertFalse(client.getClientSettings().isRequireAuthorizationConsent());
-        assertTrue(BcryptUtil.matches(response.path("client_secret"), client.getClientSecret()));
+        assertTrue(BcryptUtil.matches(response.jsonPath().getString("client_secret").toCharArray(), client.getClientSecret()));
         String registrationToken = response.path("registration_access_token");
         var access = this.authorizations
                 .findByToken(registrationToken, OAuth2TokenType.ACCESS_TOKEN)

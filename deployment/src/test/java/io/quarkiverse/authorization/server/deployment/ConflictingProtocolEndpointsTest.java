@@ -3,11 +3,11 @@ package io.quarkiverse.authorization.server.deployment;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class ConflictingProtocolEndpointsTest {
     @RegisterExtension
-    static final QuarkusUnitTest app = new QuarkusUnitTest()
+    static final QuarkusExtensionTest app = new QuarkusExtensionTest()
             .withApplicationRoot(ClientRegistrationTestApplication::baseApplication)
             .overrideConfigKey("quarkus.authorization-server.token-endpoint", "/oauth2/authorize")
             .assertException(failure -> {

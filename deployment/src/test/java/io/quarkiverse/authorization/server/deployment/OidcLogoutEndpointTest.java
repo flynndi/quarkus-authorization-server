@@ -10,21 +10,26 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.Instant;
+import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.response.Response;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 
 class OidcLogoutEndpointTest {
     private static final String REDIRECT = "https://client.example/callback";
     private static final String POST_LOGOUT = "https://client.example/bye?existing=1";
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest().withApplicationRoot(OidcLogoutTestSupport::application);
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
+            .withApplicationRoot(OidcLogoutTestSupport::application);
 
     @Test
     void logoutExpiresHostOnlyCookiesEvenWhenAuthenticationRenewsThem() throws Exception {
@@ -142,11 +147,11 @@ class OidcLogoutEndpointTest {
 
     static Map<String, Object> claims(String jwt) {
         try {
-            return new com.fasterxml.jackson.databind.ObjectMapper().readValue(
-                    java.util.Base64.getUrlDecoder().decode(jwt.split("\\.")[1]),
-                    new com.fasterxml.jackson.core.type.TypeReference<>() {
+            return new ObjectMapper().readValue(
+                    Base64.getUrlDecoder().decode(jwt.split("\\.")[1]),
+                    new TypeReference<>() {
                     });
-        } catch (java.io.IOException exception) {
+        } catch (JacksonException exception) {
             throw new AssertionError(exception);
         }
     }

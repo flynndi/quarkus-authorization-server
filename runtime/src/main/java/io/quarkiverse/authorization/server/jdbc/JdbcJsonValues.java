@@ -14,11 +14,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-
 import io.quarkiverse.authorization.server.endpoint.OAuth2AuthorizationRequest;
 import io.quarkiverse.authorization.server.jose.jws.JwsAlgorithm;
 import io.quarkiverse.authorization.server.jose.jws.MacAlgorithm;
@@ -29,6 +24,10 @@ import io.quarkiverse.authorization.server.oidc.session.SessionInformation;
 import io.quarkiverse.authorization.server.settings.OAuth2TokenFormat;
 import io.quarkiverse.authorization.server.token.OAuth2TokenType;
 import io.quarkus.security.identity.SecurityIdentity;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ObjectNode;
 
 /** Logical value types only: no Java implementation names or polymorphic Jackson binding. */
 final class JdbcJsonValues {
@@ -80,8 +79,8 @@ final class JdbcJsonValues {
         if (node.isNull()) {
             return null;
         }
-        if (node.isTextual()) {
-            return node.textValue();
+        if (node.isString()) {
+            return node.stringValue();
         }
         if (node.isBoolean()) {
             return node.booleanValue();
@@ -177,7 +176,7 @@ final class JdbcJsonValues {
         JdbcJsonValues.checkDepth(depth);
         JdbcJsonValues.object(node);
         Map<String, Object> result = new LinkedHashMap<>();
-        node.fields().forEachRemaining(entry -> {
+        node.properties().forEach(entry -> {
             try {
                 result.put(entry.getKey(), this.read(entry.getValue(), depth + 1));
             } catch (IllegalArgumentException exception) {
@@ -281,7 +280,7 @@ final class JdbcJsonValues {
                 throw new IllegalArgumentException("Missing JDBC JSON field: " + field);
             }
         }
-        object.fieldNames().forEachRemaining(field -> {
+        object.propertyNames().forEach(field -> {
             if (!required.contains(field) && !optional.contains(field)) {
                 throw new IllegalArgumentException("Unknown JDBC JSON field: " + field);
             }
@@ -289,10 +288,10 @@ final class JdbcJsonValues {
     }
 
     static String text(JsonNode node) {
-        if (node == null || !node.isTextual()) {
+        if (node == null || !node.isString()) {
             throw new IllegalArgumentException("Expected JDBC JSON string");
         }
-        return node.textValue();
+        return node.stringValue();
     }
 
     static boolean bool(JsonNode node) {

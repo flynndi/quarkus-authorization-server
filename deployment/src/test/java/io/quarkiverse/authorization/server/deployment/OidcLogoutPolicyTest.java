@@ -15,12 +15,12 @@ import io.quarkiverse.authorization.server.model.OAuth2AuthenticationException;
 import io.quarkiverse.authorization.server.model.OAuth2ErrorCodes;
 import io.quarkiverse.authorization.server.oidc.logout.OidcLogoutRequestValidator;
 import io.quarkiverse.authorization.server.oidc.logout.OidcLogoutValidator;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 
 class OidcLogoutPolicyTest {
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(
                     jar -> UserInfoTestApplication.application(jar)
                             .addClasses(

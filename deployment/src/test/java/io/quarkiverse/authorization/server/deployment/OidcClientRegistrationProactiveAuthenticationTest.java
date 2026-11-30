@@ -17,14 +17,14 @@ import io.quarkiverse.authorization.server.authorization.OAuth2AuthorizationServ
 import io.quarkiverse.authorization.server.client.RegisteredClientRepository;
 import io.quarkiverse.authorization.server.model.AuthorizationGrantType;
 import io.quarkiverse.authorization.server.token.OAuth2AccessToken;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 import io.restassured.http.Header;
 import io.restassured.http.Headers;
 
 class OidcClientRegistrationProactiveAuthenticationTest {
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(ClientRegistrationTestApplication::application)
             .overrideConfigKey("quarkus.http.auth.proactive", "true");
 

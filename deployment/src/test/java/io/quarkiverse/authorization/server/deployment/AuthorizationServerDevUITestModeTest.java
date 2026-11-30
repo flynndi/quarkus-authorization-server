@@ -6,12 +6,12 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 
 import io.quarkiverse.authorization.server.runtime.devui.AuthorizationServerDevUIService;
 import io.quarkus.arc.Arc;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.RestAssured;
 
 class AuthorizationServerDevUITestModeTest {
     @RegisterExtension
-    static final QuarkusUnitTest app = new QuarkusUnitTest().withEmptyApplication();
+    static final QuarkusExtensionTest app = new QuarkusExtensionTest().withEmptyApplication();
 
     @Test
     void doesNotExposeDevelopmentDataInOrdinaryTestMode() {

@@ -22,12 +22,12 @@ import io.quarkiverse.authorization.server.authorization.OAuth2AuthorizationServ
 import io.quarkiverse.authorization.server.client.RegisteredClientRepository;
 import io.quarkiverse.authorization.server.token.OAuth2TokenType;
 import io.quarkus.elytron.security.common.BcryptUtil;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 
 class OAuthClientRegistrationEndpointTest {
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(OAuthClientRegistrationTestSupport::application)
             .overrideConfigKey("quarkus.authorization-server.oidc.enabled", "false")
             .overrideConfigKey("quarkus.authorization-server.oidc.client-registration.enabled", "false")

@@ -6,11 +6,11 @@ import static org.hamcrest.Matchers.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class MultipleIssuersDefaultRootTest {
     @RegisterExtension
-    static final QuarkusUnitTest app = new QuarkusUnitTest()
+    static final QuarkusExtensionTest app = new QuarkusExtensionTest()
             .withApplicationRoot(jar -> MultipleIssuersTestSupport.application(jar, false))
             .overrideConfigKey("quarkus.http.root-path", "/")
             .overrideConfigKey("quarkus.authorization-server.issuers.alpha", "https://server.example/alpha")

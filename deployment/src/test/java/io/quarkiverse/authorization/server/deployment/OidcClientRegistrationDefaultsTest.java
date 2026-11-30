@@ -21,12 +21,12 @@ import io.quarkiverse.authorization.server.client.RegisteredClientRepository;
 import io.quarkiverse.authorization.server.model.AuthorizationGrantType;
 import io.quarkiverse.authorization.server.token.OAuth2AccessToken;
 import io.quarkiverse.authorization.server.token.OAuth2TokenType;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 
 class OidcClientRegistrationDefaultsTest {
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(ClientRegistrationTestApplication::baseApplication);
 
     @Inject

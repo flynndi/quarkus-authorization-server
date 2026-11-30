@@ -10,11 +10,11 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import io.quarkiverse.authorization.server.oidc.OidcUserInfo;
 import io.quarkiverse.authorization.server.oidc.userinfo.OidcUserInfoContext;
 import io.quarkiverse.authorization.server.oidc.userinfo.OidcUserInfoMapper;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class DisabledOidcPolicyTest {
     @RegisterExtension
-    static final QuarkusUnitTest app = new QuarkusUnitTest().withApplicationRoot(jar -> jar.addClass(Mapper.class));
+    static final QuarkusExtensionTest app = new QuarkusExtensionTest().withApplicationRoot(jar -> jar.addClass(Mapper.class));
 
     @Test
     void unusedPolicyDoesNotEnableOidcOrGetConsumed() {

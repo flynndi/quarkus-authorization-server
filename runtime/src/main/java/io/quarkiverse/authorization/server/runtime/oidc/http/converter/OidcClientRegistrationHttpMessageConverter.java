@@ -12,17 +12,16 @@ import java.util.function.Function;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectReader;
-
 import io.quarkiverse.authorization.server.oidc.OidcClientMetadataClaimNames;
 import io.quarkiverse.authorization.server.oidc.OidcClientRegistration;
 import io.quarkiverse.authorization.server.runtime.http.converter.AbstractOAuth2HttpMessageConverter;
 import io.vertx.core.http.HttpServerResponse;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.StreamReadFeature;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectReader;
 
 /**
  * Converts OIDC registration JSON with Jackson, including protocol scope strings
@@ -42,14 +41,14 @@ public final class OidcClientRegistrationHttpMessageConverter extends AbstractOA
         this.reader = objectMapper.readerFor(new TypeReference<Map<String, Object>>() {
         })
                 .with(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
-                .with(JsonParser.Feature.STRICT_DUPLICATE_DETECTION);
+                .with(StreamReadFeature.STRICT_DUPLICATE_DETECTION);
     }
 
     public OidcClientRegistration read(String json) {
         try {
             Map<String, Object> parameters = this.reader.readValue(json);
             return this.clientRegistrationConverter.apply(parameters);
-        } catch (JsonProcessingException | IllegalArgumentException exception) {
+        } catch (JacksonException | IllegalArgumentException exception) {
             // The HTTP authentication converter maps an unreadable document to invalid_request.
             throw new IllegalArgumentException("Unable to read the OpenID Client Registration", exception);
         }

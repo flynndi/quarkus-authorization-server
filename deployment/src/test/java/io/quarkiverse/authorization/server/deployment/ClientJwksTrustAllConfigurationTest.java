@@ -6,11 +6,11 @@ import org.jboss.shrinkwrap.api.asset.StringAsset;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class ClientJwksTrustAllConfigurationTest {
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             // Validation must not depend on authentication providers eagerly creating the JWKS client.
             .overrideConfigKey("quarkus.arc.exclude-types",
                     "io.quarkiverse.authorization.server.runtime.client.authentication.JwtClientAssertionAuthenticationProvider,"

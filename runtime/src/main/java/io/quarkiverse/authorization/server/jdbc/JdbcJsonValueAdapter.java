@@ -1,6 +1,6 @@
 package io.quarkiverse.authorization.server.jdbc;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 
 /**
  * Explicit storage binding for an application value. Implementations must be thread-safe and

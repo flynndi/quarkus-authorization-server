@@ -18,11 +18,11 @@ import io.quarkiverse.authorization.server.oidc.OidcUserInfo;
 import io.quarkiverse.authorization.server.oidc.registration.OidcClientRegistrationValidator;
 import io.quarkiverse.authorization.server.oidc.userinfo.OidcUserInfoContext;
 import io.quarkiverse.authorization.server.oidc.userinfo.OidcUserInfoMapper;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class OidcUserInfoMapperTest {
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(
                     jar -> UserInfoTestApplication.application(jar)
                             .addClasses(

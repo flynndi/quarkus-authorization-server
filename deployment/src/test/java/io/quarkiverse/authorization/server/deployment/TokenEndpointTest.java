@@ -14,13 +14,13 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import io.quarkiverse.authorization.server.model.OAuth2ErrorCodes;
 import io.quarkiverse.authorization.server.runtime.grant.password.PasswordGrant;
 import io.quarkiverse.authorization.server.runtime.grant.password.web.PasswordGrantRequestParser;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 
 class TokenEndpointTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(jar -> jar.addAsResource(
                     new StringAsset(
                             """

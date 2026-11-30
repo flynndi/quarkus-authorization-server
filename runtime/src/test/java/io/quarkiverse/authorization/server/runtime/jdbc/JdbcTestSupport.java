@@ -10,11 +10,10 @@ import java.util.List;
 
 import javax.sql.DataSource;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.TextNode;
-
 import io.quarkiverse.authorization.server.jdbc.JdbcJsonCodec;
 import io.quarkiverse.authorization.server.jdbc.JdbcJsonValueAdapter;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.StringNode;
 
 public final class JdbcTestSupport {
 
@@ -32,7 +31,7 @@ public final class JdbcTestSupport {
             }
 
             public JsonNode write(CustomValue value) {
-                return TextNode.valueOf(value.value());
+                return StringNode.valueOf(value.value());
             }
 
             public CustomValue read(JsonNode value) {

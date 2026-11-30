@@ -28,7 +28,7 @@ import io.quarkiverse.authorization.server.client.RegisteredClientRepository;
 import io.quarkiverse.authorization.server.model.AuthorizationGrantType;
 import io.quarkiverse.authorization.server.runtime.client.authentication.JwtClientAssertionAuthenticationRequest;
 import io.quarkiverse.authorization.server.token.OAuth2AccessToken;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
@@ -40,7 +40,7 @@ class X509ClientAuthenticationTest {
     private static final String SECRET = "0123456789abcdef".repeat(4);
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest().withApplicationRoot(jar -> {
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest().withApplicationRoot(jar -> {
         jar.addClasses(ClientCertificateTestSupport.class, ClientCertificateTestSupport.JwksResource.class,
                 ClientAssertionTestSupport.class, RegistrationScopePolicy.class);
         for (String resource : List.of("server.p12", "ca.pem", "truststore.p12", "ca-client.p12", "ca-leaf-only.p12",

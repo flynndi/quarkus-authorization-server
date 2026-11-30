@@ -26,16 +26,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import com.fasterxml.jackson.core.StreamReadConstraints;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.PropertyNamingStrategies;
-import com.fasterxml.jackson.databind.node.BigIntegerNode;
-import com.fasterxml.jackson.databind.node.DecimalNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.fasterxml.jackson.databind.node.POJONode;
-import com.fasterxml.jackson.databind.node.TextNode;
-
 import io.quarkiverse.authorization.server.authorization.OAuth2Authorization;
 import io.quarkiverse.authorization.server.client.RegisteredClient;
 import io.quarkiverse.authorization.server.endpoint.OAuth2AuthorizationRequest;
@@ -56,6 +46,16 @@ import io.quarkus.security.credential.PasswordCredential;
 import io.quarkus.security.identity.SecurityIdentity;
 import io.quarkus.security.runtime.QuarkusSecurityIdentity;
 import io.smallrye.mutiny.Uni;
+import tools.jackson.core.StreamReadConstraints;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.PropertyNamingStrategies;
+import tools.jackson.databind.jsontype.BasicPolymorphicTypeValidator;
+import tools.jackson.databind.node.BigIntegerNode;
+import tools.jackson.databind.node.DecimalNode;
+import tools.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.node.POJONode;
+import tools.jackson.databind.node.StringNode;
 
 class JdbcJsonCodecTest {
 
@@ -425,12 +425,16 @@ class JdbcJsonCodecTest {
 
     @Test
     void applicationMapperConfigurationDoesNotChangeTheStorageContract() throws Exception {
-        ObjectMapper applicationMapper = new ObjectMapper().setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
         String before = this.codec.writeTokenSettings(TokenSettings.builder().build());
-        applicationMapper.activateDefaultTyping(applicationMapper.getPolymorphicTypeValidator());
+        ObjectMapper applicationMapper = this.json.rebuild()
+                .propertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE)
+                .activateDefaultTyping(BasicPolymorphicTypeValidator.builder().build())
+                .build();
+        assertEquals(PropertyNamingStrategies.SNAKE_CASE, applicationMapper.serializationConfig().getPropertyNamingStrategy());
+        assertNotNull(applicationMapper.serializationConfig().getDefaultTyper(null));
         assertEquals(before, new JdbcJsonCodec().writeTokenSettings(TokenSettings.builder().build()));
         assertEquals(this.json.readTree(JdbcJsonCodecTest.fixture("token-settings")), this.json.readTree(before));
-        assertNull(this.json.getSerializationConfig().getDefaultTyper(null));
+        assertNull(this.json.serializationConfig().getDefaultTyper(null));
     }
 
     private static String fixture(String name) throws IOException {
@@ -484,7 +488,7 @@ class JdbcJsonCodecTest {
 
         @Override
         public JsonNode write(OrderReference value) {
-            return TextNode.valueOf(value.id());
+            return StringNode.valueOf(value.id());
         }
 
         @Override

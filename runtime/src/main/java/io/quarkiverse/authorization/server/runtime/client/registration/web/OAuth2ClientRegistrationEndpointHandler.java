@@ -3,8 +3,6 @@ package io.quarkiverse.authorization.server.runtime.client.registration.web;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import io.netty.handler.codec.http.HttpHeaderNames;
 import io.quarkiverse.authorization.server.model.OAuth2AuthenticationException;
 import io.quarkiverse.authorization.server.model.OAuth2Error;
@@ -17,6 +15,7 @@ import io.quarkus.vertx.http.runtime.security.QuarkusHttpUser;
 import io.vertx.core.Handler;
 import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.RoutingContext;
+import tools.jackson.databind.ObjectMapper;
 
 /** OAuth registration transport. Quarkus resolves bearer credentials even when anonymous registration is allowed. */
 @Singleton

@@ -307,15 +307,15 @@ class AuthorizationServerProcessor {
     }
 
     @BuildStep
-    @Record(ExecutionTime.RUNTIME_INIT)
+    @Record(ExecutionTime.STATIC_INIT)
     SyntheticBeanBuildItem authorizationServerSettings(
             io.quarkiverse.authorization.server.runtime.config.AuthorizationServerClientRegistrationConfig registrationConfig,
             AuthorizationServerBuildTimeConfig buildTimeConfig,
             AuthorizationServerRecorder recorder) {
+        // HTTP security observers need the supplier as soon as runtime initialization begins.
         return SyntheticBeanBuildItem.configure(AuthorizationServerSettings.class)
                 .scope(Singleton.class)
                 .unremovable()
-                .setRuntimeInit()
                 .supplier(
                         recorder.authorizationServerSettings(
                                 buildTimeConfig.multipleIssuersAllowed(),

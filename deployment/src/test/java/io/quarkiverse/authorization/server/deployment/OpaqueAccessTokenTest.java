@@ -12,13 +12,13 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 
 import io.quarkiverse.authorization.server.authorization.OAuth2AuthorizationService;
 import io.quarkiverse.authorization.server.token.OAuth2TokenType;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 
 class OpaqueAccessTokenTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest().withApplicationRoot(jar -> jar.addAsResource(
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest().withApplicationRoot(jar -> jar.addAsResource(
             new StringAsset("""
                     quarkus:
                       authorization-server:

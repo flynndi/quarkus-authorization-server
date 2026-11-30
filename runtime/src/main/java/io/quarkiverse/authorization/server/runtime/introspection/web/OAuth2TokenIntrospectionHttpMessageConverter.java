@@ -22,12 +22,11 @@ import java.util.Map;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import io.quarkiverse.authorization.server.authorization.OAuth2TokenIntrospection;
 import io.quarkiverse.authorization.server.authorization.OAuth2TokenIntrospectionClaimNames;
 import io.quarkiverse.authorization.server.runtime.http.converter.AbstractOAuth2HttpMessageConverter;
 import io.vertx.core.http.HttpServerResponse;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Writes an OAuth 2.0 Token Introspection Response as JSON.

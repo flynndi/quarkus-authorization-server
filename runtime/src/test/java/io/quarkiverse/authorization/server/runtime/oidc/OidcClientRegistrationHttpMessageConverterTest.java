@@ -14,12 +14,12 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import io.quarkiverse.authorization.server.oidc.OidcClientRegistration;
 import io.quarkiverse.authorization.server.runtime.oidc.http.converter.OidcClientRegistrationHttpMessageConverter;
 import io.vertx.core.http.HttpServerResponse;
+import tools.jackson.core.StreamReadFeature;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 
 class OidcClientRegistrationHttpMessageConverterTest {
 
@@ -38,7 +38,7 @@ class OidcClientRegistrationHttpMessageConverterTest {
         assertEquals(Instant.ofEpochSecond(100), registration.getClientIdIssuedAt());
         assertEquals(Instant.ofEpochSecond(200), registration.getClientSecretExpiresAt());
         assertEquals("https://rp.example/jwks", registration.getJwkSetUrl().toString());
-        assertFalse(this.objectMapper.isEnabled(com.fasterxml.jackson.core.JsonParser.Feature.STRICT_DUPLICATE_DETECTION));
+        assertFalse(this.objectMapper.isEnabled(StreamReadFeature.STRICT_DUPLICATE_DETECTION));
     }
 
     @Test

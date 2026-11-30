@@ -18,12 +18,12 @@ import io.quarkiverse.authorization.server.runtime.oidc.web.OidcLogoutEndpointHa
 import io.quarkiverse.authorization.server.runtime.oidc.web.OidcProviderConfigurationEndpointHandler;
 import io.quarkiverse.authorization.server.runtime.oidc.web.OidcUserInfoAuthenticationMechanism;
 import io.quarkiverse.authorization.server.runtime.oidc.web.OidcUserInfoEndpointHandler;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class OidcDisabledTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(
                     jar -> jar.addAsResource(
                             new StringAsset(

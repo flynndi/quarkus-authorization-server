@@ -1,6 +1,5 @@
 package io.quarkiverse.authorization.server.deployment;
 
-import java.util.HashSet;
 import java.util.Set;
 
 import org.jboss.shrinkwrap.api.asset.StringAsset;
@@ -44,10 +43,8 @@ class AuthorizationServerDevUIMultipleIssuersTest {
             Assertions.assertEquals("READY", result.path("status").asText(), result.toString());
             Assertions.assertEquals(id, result.path("tenantId").asText());
             Assertions.assertEquals("https://public.example/server/" + id, result.path("issuer").asText());
-            Set<String> fields = new HashSet<>();
-            result.fieldNames().forEachRemaining(fields::add);
             Assertions.assertEquals(Set.of("multipleIssuers", "tenantIds", "tenantId", "issuer", "status", "login", "assembly"),
-                    fields);
+                    Set.copyOf(result.propertyNames()));
             var signing = result.path("assembly").path("signing");
             Assertions.assertTrue(signing.path("initialized").asBoolean(), result.toString());
             Assertions.assertEquals(id, signing.path("activeKeyId").asText());

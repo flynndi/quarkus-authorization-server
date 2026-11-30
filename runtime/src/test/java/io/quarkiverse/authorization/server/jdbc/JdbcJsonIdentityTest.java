@@ -17,10 +17,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-
 import io.quarkiverse.authorization.server.runtime.grant.tokenexchange.token.OAuth2TokenExchangeTokenCustomizers;
 import io.quarkus.security.StringPermission;
 import io.quarkus.security.credential.PasswordCredential;
@@ -28,6 +24,9 @@ import io.quarkus.security.identity.SecurityIdentity;
 import io.quarkus.security.runtime.QuarkusPrincipal;
 import io.quarkus.security.runtime.QuarkusSecurityIdentity;
 import io.smallrye.mutiny.Uni;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 
 class JdbcJsonIdentityTest {
 
@@ -163,8 +162,8 @@ class JdbcJsonIdentityTest {
     @Test
     void identityAnnotationsDoNotChangeAnUnconfiguredMapper() throws Exception {
         ObjectMapper applicationMapper = new ObjectMapper();
-        assertNull(applicationMapper.findMixInClassFor(QuarkusSecurityIdentity.class));
-        assertNull(applicationMapper.findMixInClassFor(QuarkusPrincipal.class));
+        assertNull(applicationMapper.serializationConfig().findMixInClassFor(QuarkusSecurityIdentity.class));
+        assertNull(applicationMapper.serializationConfig().findMixInClassFor(QuarkusPrincipal.class));
         assertFalse(
                 applicationMapper
                         .writeValueAsString(Map.of("ordinary", "value"))

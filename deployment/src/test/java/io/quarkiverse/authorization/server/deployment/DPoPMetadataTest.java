@@ -26,13 +26,13 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import io.quarkiverse.authorization.server.model.OAuth2AuthenticationException;
 import io.quarkiverse.authorization.server.runtime.dpop.DPoPProofRequest;
 import io.quarkiverse.authorization.server.runtime.dpop.DPoPProofVerifier;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class DPoPMetadataTest {
     private static final URI TOKEN_URI = URI.create("https://issuer.example/oauth2/token");
 
     @RegisterExtension
-    static final QuarkusUnitTest app = new QuarkusUnitTest()
+    static final QuarkusExtensionTest app = new QuarkusExtensionTest()
             .withApplicationRoot(jar -> jar.addAsResource("privateKey.pem").addAsResource("publicKey.pem"))
             .overrideConfigKey("quarkus.authorization-server.issuer", "https://issuer.example")
             .overrideConfigKey("quarkus.authorization-server.oidc.enabled", "true")

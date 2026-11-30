@@ -7,13 +7,13 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.quarkus.vertx.http.runtime.VertxHttpConfig;
 import io.restassured.RestAssured;
 
 class DefaultBrowserLoginDisabledTest {
     @RegisterExtension
-    static final QuarkusUnitTest app = new QuarkusUnitTest()
+    static final QuarkusExtensionTest app = new QuarkusExtensionTest()
             .withApplicationRoot(jar -> jar.addClasses(LogoutTestApplication.class,
                     LogoutTestApplication.PasswordProvider.class, LogoutTestApplication.TrustedProvider.class))
             .overrideConfigKey("quarkus.http.auth.form.enabled", "true")

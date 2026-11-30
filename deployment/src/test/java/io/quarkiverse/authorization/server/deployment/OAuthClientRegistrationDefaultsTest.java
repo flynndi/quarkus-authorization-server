@@ -9,12 +9,12 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 
 class OAuthClientRegistrationDefaultsTest {
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(ClientRegistrationTestApplication::baseApplication)
             .overrideConfigKey("quarkus.authorization-server.oidc.enabled", "false")
             .overrideConfigKey("quarkus.authorization-server.client-registration.enabled", "true")

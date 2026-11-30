@@ -12,12 +12,12 @@ import io.quarkiverse.authorization.server.authorization.InMemoryOAuth2Authoriza
 import io.quarkiverse.authorization.server.authorization.OAuth2AuthorizationConsentService;
 import io.quarkiverse.authorization.server.grant.authorizationcode.OAuth2AuthorizationConsentPage;
 import io.quarkiverse.authorization.server.runtime.grant.authorizationcode.web.DefaultConsentPage;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class AuthorizationServerConsentServiceTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(jar -> jar.addAsResource(new StringAsset(
                     "quarkus.authorization-server.issuer=https://issuer.example.com"),
                     "application.properties"));

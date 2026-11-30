@@ -14,12 +14,12 @@ import io.quarkus.builder.BuildChainBuilder;
 import io.quarkus.builder.item.SimpleBuildItem;
 import io.quarkus.deployment.builditem.nativeimage.NativeImageResourceBuildItem;
 import io.quarkus.deployment.builditem.nativeimage.ReflectiveClassBuildItem;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class AuthorizationServerJdbcNativeImageRegistrationTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withEmptyApplication()
             .addBuildChainCustomizer(verifyJdbcNativeImageRegistrations());
 

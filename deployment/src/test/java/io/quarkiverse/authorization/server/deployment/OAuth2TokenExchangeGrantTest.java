@@ -46,7 +46,7 @@ import io.quarkus.elytron.security.common.BcryptUtil;
 import io.quarkus.security.identity.SecurityIdentity;
 import io.quarkus.security.runtime.QuarkusPrincipal;
 import io.quarkus.security.runtime.QuarkusSecurityIdentity;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 
@@ -56,7 +56,7 @@ class OAuth2TokenExchangeGrantTest {
     private static final String JWT_TOKEN_TYPE = "urn:ietf:params:oauth:token-type:jwt";
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(
                     jar -> jar.addAsResource("privateKey.pem")
                             .addAsResource("publicKey.pem")

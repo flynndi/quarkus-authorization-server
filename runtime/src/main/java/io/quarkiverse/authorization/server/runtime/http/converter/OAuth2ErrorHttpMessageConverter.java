@@ -6,11 +6,10 @@ import java.util.Map;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import io.quarkiverse.authorization.server.endpoint.OAuth2ParameterNames;
 import io.quarkiverse.authorization.server.model.OAuth2Error;
 import io.vertx.core.http.HttpServerResponse;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Writes an {@link OAuth2Error OAuth 2.0 Error} as an HTTP JSON response.

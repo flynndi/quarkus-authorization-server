@@ -18,6 +18,7 @@ import org.junit.jupiter.api.Test;
 
 import io.vertx.core.Promise;
 import io.vertx.core.http.HttpClientOptions;
+import io.vertx.core.http.PoolOptions;
 
 class ClientJwkSetCacheTest {
     @Test
@@ -108,7 +109,7 @@ class ClientJwkSetCacheTest {
                         }).onFailure(failure -> socket.close());
             }).listen(0, "127.0.0.1").toCompletionStage().toCompletableFuture().get(5, TimeUnit.SECONDS);
             String origin = "https://localhost:" + proxy.actualPort();
-            var cache = server.cache(Set.of(origin), new HttpClientOptions().setMaxPoolSize(1));
+            var cache = server.cache(Set.of(origin), new PoolOptions().setHttp1MaxSize(1));
             CompletableFuture<Exception> outcome = new CompletableFuture<>();
             AtomicBoolean interrupted = new AtomicBoolean();
             Thread worker = new Thread(() -> {

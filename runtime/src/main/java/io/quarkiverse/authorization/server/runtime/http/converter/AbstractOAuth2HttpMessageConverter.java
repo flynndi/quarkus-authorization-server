@@ -1,10 +1,9 @@
 package io.quarkiverse.authorization.server.runtime.http.converter;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import io.vertx.core.http.HttpHeaders;
 import io.vertx.core.http.HttpServerResponse;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Base support for writing OAuth 2.0 protocol objects as JSON HTTP responses.
@@ -23,7 +22,7 @@ public abstract class AbstractOAuth2HttpMessageConverter {
         try {
             response.putHeader(HttpHeaders.CONTENT_TYPE, APPLICATION_JSON_UTF_8)
                     .end(this.objectMapper.writeValueAsString(value));
-        } catch (JsonProcessingException exception) {
+        } catch (JacksonException exception) {
             throw new IllegalStateException("Unable to write the OAuth 2.0 JSON response", exception);
         }
     }

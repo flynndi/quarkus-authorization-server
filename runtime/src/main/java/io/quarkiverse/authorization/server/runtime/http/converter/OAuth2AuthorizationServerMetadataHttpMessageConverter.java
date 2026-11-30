@@ -3,10 +3,9 @@ package io.quarkiverse.authorization.server.runtime.http.converter;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import io.quarkiverse.authorization.server.metadata.OAuth2AuthorizationServerMetadata;
 import io.vertx.core.http.HttpServerResponse;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Writes OAuth 2.0 Authorization Server Metadata as JSON.

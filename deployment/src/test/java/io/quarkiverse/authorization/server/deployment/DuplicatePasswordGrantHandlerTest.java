@@ -11,14 +11,14 @@ import io.quarkiverse.authorization.server.model.AuthorizationGrantType;
 import io.quarkiverse.authorization.server.runtime.grant.password.web.PasswordGrantHandler;
 import io.quarkiverse.authorization.server.token.TokenIssuanceResult;
 import io.quarkiverse.authorization.server.web.TokenGrantHandler;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.smallrye.mutiny.Uni;
 import io.vertx.ext.web.RoutingContext;
 
 class DuplicatePasswordGrantHandlerTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(jar -> jar.addClass(CustomPasswordGrantHandler.class))
             .assertException(
                     throwable -> {

@@ -1,6 +1,5 @@
 package io.quarkiverse.authorization.server.deployment;
 
-import java.util.HashSet;
 import java.util.Set;
 
 import org.jboss.shrinkwrap.api.asset.StringAsset;
@@ -8,10 +7,9 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import com.fasterxml.jackson.databind.JsonNode;
-
 import io.quarkus.test.QuarkusDevModeTest;
 import io.restassured.RestAssured;
+import tools.jackson.databind.JsonNode;
 
 class AuthorizationServerDevUICustomAssemblyTest {
     @RegisterExtension
@@ -74,8 +72,6 @@ class AuthorizationServerDevUICustomAssemblyTest {
     }
 
     private static void fields(JsonNode value, String... expected) {
-        Set<String> fields = new HashSet<>();
-        value.fieldNames().forEachRemaining(fields::add);
-        Assertions.assertEquals(Set.of(expected), fields);
+        Assertions.assertEquals(Set.of(expected), Set.copyOf(value.propertyNames()));
     }
 }

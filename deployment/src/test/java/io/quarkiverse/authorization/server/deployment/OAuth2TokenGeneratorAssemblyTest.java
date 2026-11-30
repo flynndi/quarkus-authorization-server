@@ -17,12 +17,12 @@ import io.quarkiverse.authorization.server.token.OAuth2RefreshToken;
 import io.quarkiverse.authorization.server.token.OAuth2Token;
 import io.quarkiverse.authorization.server.token.OAuth2TokenGenerator;
 import io.quarkiverse.authorization.server.token.OAuth2TokenType;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class OAuth2TokenGeneratorAssemblyTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest();
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest();
 
     @Inject
     OAuth2TokenGenerator<? extends OAuth2Token> tokenGenerator;

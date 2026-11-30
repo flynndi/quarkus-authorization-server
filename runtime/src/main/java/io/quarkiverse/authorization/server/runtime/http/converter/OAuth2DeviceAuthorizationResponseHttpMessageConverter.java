@@ -8,12 +8,11 @@ import java.util.Map;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import io.quarkiverse.authorization.server.endpoint.OAuth2DeviceAuthorizationResponse;
 import io.quarkiverse.authorization.server.endpoint.OAuth2ParameterNames;
 import io.quarkiverse.authorization.server.runtime.util.Arguments;
 import io.vertx.core.http.HttpServerResponse;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Writes an OAuth 2.0 Device Authorization Response as JSON.

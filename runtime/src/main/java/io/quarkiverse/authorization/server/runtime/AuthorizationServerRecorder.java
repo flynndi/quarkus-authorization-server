@@ -29,9 +29,9 @@ import io.quarkiverse.authorization.server.runtime.web.JwkSetEndpointHandler;
 import io.quarkiverse.authorization.server.runtime.web.OAuth2AuthorizationServerMetadataEndpointHandler;
 import io.quarkiverse.authorization.server.runtime.web.OAuth2TokenEndpointHandler;
 import io.quarkiverse.authorization.server.settings.AuthorizationServerSettings;
+import io.quarkus.arc.Arc;
 import io.quarkus.arc.runtime.BeanContainer;
 import io.quarkus.runtime.LaunchMode;
-import io.quarkus.runtime.RuntimeValue;
 import io.quarkus.runtime.annotations.Recorder;
 import io.vertx.core.Handler;
 import io.vertx.core.http.HttpMethod;
@@ -40,12 +40,6 @@ import io.vertx.ext.web.RoutingContext;
 
 @Recorder
 public class AuthorizationServerRecorder {
-
-    private final RuntimeValue<AuthorizationServerRuntimeConfig> runtimeConfig;
-
-    public AuthorizationServerRecorder(RuntimeValue<AuthorizationServerRuntimeConfig> runtimeConfig) {
-        this.runtimeConfig = runtimeConfig;
-    }
 
     public Handler<RoutingContext> issuerSelection(BeanContainer beans) {
         var endpoints = beans.beanInstance(AuthorizationServerEndpoints.class);
@@ -92,7 +86,7 @@ public class AuthorizationServerRecorder {
             }
             if (clientRegistrationEndpoint != null)
                 builder.clientRegistrationEndpoint(clientRegistrationEndpoint);
-            String issuer = multipleIssuersAllowed ? null : AuthorizationServerRecorder.issuer(this.runtimeConfig.getValue());
+            String issuer = multipleIssuersAllowed ? null : AuthorizationServerRecorder.issuer();
             if (issuer != null) {
                 builder.issuer(issuer);
             }
@@ -224,7 +218,9 @@ public class AuthorizationServerRecorder {
         return route -> route.method(HttpMethod.GET);
     }
 
-    private static String issuer(AuthorizationServerRuntimeConfig config) {
+    private static String issuer() {
+        // The settings supplier is recorded at static init. Resolve the issuer when its runtime bean is created.
+        AuthorizationServerRuntimeConfig config = Arc.container().instance(AuthorizationServerRuntimeConfig.class).get();
         String issuer = config.issuer().orElse(null);
         if (issuer == null || issuer.isBlank()) {
             if (LaunchMode.current() == LaunchMode.NORMAL) {

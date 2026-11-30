@@ -9,6 +9,7 @@ import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
+import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -21,10 +22,13 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import io.quarkiverse.authorization.server.oidc.session.OidcSessionManager;
 import io.quarkiverse.authorization.server.oidc.session.SessionInformation;
 import io.quarkus.security.identity.SecurityIdentity;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.quarkus.vertx.http.runtime.security.FormAuthenticationMechanism;
 import io.restassured.response.Response;
 import io.vertx.ext.web.RoutingContext;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 
 class OidcLogoutSessionCustomizationTest {
     private static final String REDIRECT = "https://client.example/callback";
@@ -32,7 +36,7 @@ class OidcLogoutSessionCustomizationTest {
     private static final String VERIFIER = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk";
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest().withApplicationRoot(jar -> jar.addClasses(
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest().withApplicationRoot(jar -> jar.addClasses(
             LogoutTestApplication.class, LogoutTestApplication.PasswordProvider.class,
             LogoutTestApplication.TrustedProvider.class, ApplicationSessionManager.class)
             .addAsResource(new StringAsset("""
@@ -87,11 +91,11 @@ class OidcLogoutSessionCustomizationTest {
 
     static Map<String, Object> claims(String jwt) {
         try {
-            return new com.fasterxml.jackson.databind.ObjectMapper().readValue(
-                    java.util.Base64.getUrlDecoder().decode(jwt.split("\\.")[1]),
-                    new com.fasterxml.jackson.core.type.TypeReference<>() {
+            return new ObjectMapper().readValue(
+                    Base64.getUrlDecoder().decode(jwt.split("\\.")[1]),
+                    new TypeReference<>() {
                     });
-        } catch (java.io.IOException exception) {
+        } catch (JacksonException exception) {
             throw new AssertionError(exception);
         }
     }

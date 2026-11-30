@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import io.quarkiverse.authorization.server.runtime.oidc.http.converter.OidcClientRegistrationHttpMessageConverter;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class OidcProviderConfigurationTest {
 
@@ -23,7 +23,7 @@ class OidcProviderConfigurationTest {
     Instance<OidcClientRegistrationHttpMessageConverter> registrationConverter;
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(jar -> jar.addAsResource(new StringAsset("""
                     quarkus.authorization-server.issuer=https://issuer.example/
                     quarkus.authorization-server.oidc.enabled=true

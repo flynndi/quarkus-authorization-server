@@ -6,12 +6,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectReader;
-
 import io.quarkiverse.authorization.server.client.registration.OAuth2ClientMetadataClaimNames;
 import io.quarkiverse.authorization.server.client.registration.OAuth2ClientRegistrationRequest;
 import io.quarkiverse.authorization.server.model.AuthorizationGrantType;
@@ -20,6 +14,12 @@ import io.quarkiverse.authorization.server.model.OAuth2AuthenticationException;
 import io.quarkiverse.authorization.server.model.OAuth2ErrorCodes;
 import io.quarkiverse.authorization.server.runtime.client.registration.OAuth2ClientRegistrationService;
 import io.quarkus.security.identity.SecurityIdentity;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.StreamReadFeature;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectReader;
 
 /** Strict JSON input only; request records never pass through persistence or polymorphic typing. */
 public final class OAuth2ClientRegistrationRequestParser {
@@ -32,7 +32,8 @@ public final class OAuth2ClientRegistrationRequestParser {
     public OAuth2ClientRegistrationRequestParser(ObjectMapper mapper) {
         this.reader = mapper.readerFor(new TypeReference<Map<String, Object>>() {
         })
-                .with(DeserializationFeature.FAIL_ON_TRAILING_TOKENS).with(JsonParser.Feature.STRICT_DUPLICATE_DETECTION);
+                .with(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
+                .with(StreamReadFeature.STRICT_DUPLICATE_DETECTION);
     }
 
     public OAuth2ClientRegistrationRequest parse(String json, SecurityIdentity principal) {
@@ -66,7 +67,7 @@ public final class OAuth2ClientRegistrationRequestParser {
                     OAuth2ClientRegistrationRequestParser.strings(values, OAuth2ClientMetadataClaimNames.REDIRECT_URIS,
                             Set.of()),
                     scopes);
-        } catch (com.fasterxml.jackson.core.JsonProcessingException | IllegalArgumentException failure) {
+        } catch (JacksonException | IllegalArgumentException failure) {
             throw new OAuth2AuthenticationException(OAuth2ErrorCodes.INVALID_REQUEST);
         }
     }

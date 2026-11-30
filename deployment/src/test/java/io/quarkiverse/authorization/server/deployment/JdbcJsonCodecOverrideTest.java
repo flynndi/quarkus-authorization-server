@@ -13,12 +13,12 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import io.quarkiverse.authorization.server.jdbc.JdbcJsonCodec;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class JdbcJsonCodecOverrideTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(jar -> jar.addClasses(ApplicationCodec.class, JdbcJsonCodecAdaptersTest.class,
                     JdbcJsonCodecAdaptersTest.Value.class, JdbcJsonCodecAdaptersTest.ValueAdapter.class,
                     JdbcJsonCodecAdaptersTest.SeparateCodecAdapter.class));

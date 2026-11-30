@@ -67,7 +67,7 @@ public final class OidcLogoutEndpointHandler implements Handler<RoutingContext> 
                     .chain(
                             principal -> {
                                 if (principal != null) {
-                                    context.setUser(new QuarkusHttpUser(principal));
+                                    QuarkusHttpUser.setUser(context, new QuarkusHttpUser(principal));
                                 }
                                 var authentication = this.requestParser.parse(context);
                                 return this.executor.execute(

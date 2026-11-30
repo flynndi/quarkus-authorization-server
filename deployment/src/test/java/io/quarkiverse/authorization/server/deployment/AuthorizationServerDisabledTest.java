@@ -47,13 +47,13 @@ import io.quarkiverse.authorization.server.runtime.introspection.authentication.
 import io.quarkiverse.authorization.server.runtime.introspection.web.OAuth2TokenIntrospectionEndpointHandler;
 import io.quarkiverse.authorization.server.runtime.revocation.authentication.OAuth2TokenRevocationAuthenticationProvider;
 import io.quarkiverse.authorization.server.runtime.revocation.web.OAuth2TokenRevocationEndpointHandler;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 
 class AuthorizationServerDisabledTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(
                     jar -> jar.addClasses(NativeImageResourceAssertions.class,
                             NativeImageResourceAssertions.ResourcesVerifiedBuildItem.class).addClass(UnusedValidator.class)

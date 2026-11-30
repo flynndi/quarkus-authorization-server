@@ -14,7 +14,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import io.quarkiverse.authorization.server.runtime.client.authentication.JwtClientAssertionAuthenticationRequest;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 
@@ -24,7 +24,7 @@ class JwtClientAuthenticationTest {
     private static final String TOKEN = "/assertion/token";
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest().withApplicationRoot(jar -> jar
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest().withApplicationRoot(jar -> jar
             .addClass(ClientAssertionTestSupport.class)
             .addAsResource("privateKey.pem").addAsResource("publicKey.pem")
             .addAsResource("mtls/server.p12").addAsResource("mtls/ca.pem")

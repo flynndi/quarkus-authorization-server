@@ -21,7 +21,7 @@ import io.quarkus.security.runtime.QuarkusPrincipal;
 import io.quarkus.security.runtime.QuarkusSecurityIdentity;
 import io.smallrye.mutiny.Uni;
 
-/** Shared application archive, separate from QuarkusUnitTest's isolated test classes. */
+/** Shared application archive, separate from QuarkusExtensionTest's isolated test classes. */
 public final class UserInfoTestApplication {
     static JavaArchive application(JavaArchive jar) {
         return jar

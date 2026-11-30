@@ -2,10 +2,10 @@ package io.quarkiverse.authorization.server.deployment;
 
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class MultipleIssuersTest extends MultipleIssuersTestCases {
     @RegisterExtension
-    static final QuarkusUnitTest app = new QuarkusUnitTest()
+    static final QuarkusExtensionTest app = new QuarkusExtensionTest()
             .withApplicationRoot(jar -> MultipleIssuersTestSupport.application(jar, false));
 }

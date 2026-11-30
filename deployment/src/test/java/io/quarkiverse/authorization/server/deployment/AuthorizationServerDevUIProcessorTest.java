@@ -6,13 +6,12 @@ import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import io.quarkiverse.authorization.server.runtime.config.AuthorizationServerClientRegistrationConfig;
 import io.quarkiverse.authorization.server.runtime.config.AuthorizationServerOidcConfig;
 import io.quarkus.vertx.http.deployment.HttpRootPathBuildItem;
 import io.smallrye.config.SmallRyeConfigBuilder;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 class AuthorizationServerDevUIProcessorTest {
     @Test

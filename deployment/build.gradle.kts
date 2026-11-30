@@ -18,7 +18,7 @@ dependencies {
     implementation(libs.quarkus.smallrye.jwt.build.deployment)
     implementation(libs.quarkus.elytron.security.common.deployment)
 
-    testImplementation(libs.quarkus.junit5.internal)
+    testImplementation(libs.quarkus.junit.internal)
     // The extension test model uses TEST dependencies, so dev-mode tests need the Dev UI explicitly.
     testImplementation(libs.quarkus.devui.deployment)
     testImplementation(libs.quarkus.config.yaml)

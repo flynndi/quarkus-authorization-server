@@ -16,7 +16,7 @@ import io.quarkiverse.authorization.server.authorization.OAuth2AuthorizationServ
 import io.quarkiverse.authorization.server.endpoint.OAuth2ParameterNames;
 import io.quarkiverse.authorization.server.token.OAuth2TokenType;
 import io.quarkus.elytron.security.common.BcryptUtil;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 
@@ -27,7 +27,7 @@ class OAuth2TokenRevocationEndpointTest {
     private static final String REVOCATION_PATH = "/oauth2/remove";
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(jar -> jar.addAsResource(new StringAsset("""
                     quarkus.http.root-path=/api
                     quarkus.authorization-server.issuer=https://issuer.example/api

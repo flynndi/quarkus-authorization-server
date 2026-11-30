@@ -24,14 +24,14 @@ import io.quarkiverse.authorization.server.model.OAuth2AuthenticationException;
 import io.quarkiverse.authorization.server.model.OAuth2ErrorCodes;
 import io.quarkiverse.authorization.server.token.OAuth2AccessToken;
 import io.quarkiverse.authorization.server.token.OAuth2TokenType;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 
 class ClientRegistrationScopeValidatorTest {
     @RegisterExtension
-    static final QuarkusUnitTest app = new QuarkusUnitTest()
+    static final QuarkusExtensionTest app = new QuarkusExtensionTest()
             .withApplicationRoot(jar -> ClientRegistrationTestApplication.baseApplication(jar)
                     .addClasses(ScopePolicy.class, PolicyRequestProbe.class, PolicyRequestProbe.Observations.class))
             .overrideConfigKey("quarkus.authorization-server.client-registration.enabled", "true");

@@ -13,7 +13,7 @@ dependencies {
     implementation(libs.quarkus.security)
     implementation(libs.quarkus.elytron.security.common)
 
-    testImplementation(libs.quarkus.junit5)
+    testImplementation(libs.quarkus.junit)
     testImplementation(libs.rest.assured)
     testRuntimeOnly(libs.junit.platform.launcher)
 }

@@ -13,8 +13,6 @@ import jakarta.enterprise.inject.Instance;
 
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import io.quarkiverse.authorization.server.authorization.InMemoryOAuth2AuthorizationConsentService;
 import io.quarkiverse.authorization.server.authorization.InMemoryOAuth2AuthorizationService;
 import io.quarkiverse.authorization.server.authorization.OAuth2AuthorizationCode;
@@ -41,6 +39,7 @@ import io.quarkus.vertx.http.runtime.CurrentVertxRequest;
 import io.vertx.core.http.HttpHeaders;
 import io.vertx.core.http.HttpServerResponse;
 import io.vertx.ext.web.RoutingContext;
+import tools.jackson.databind.ObjectMapper;
 
 class OAuth2AuthorizationEndpointHandlerTest {
 

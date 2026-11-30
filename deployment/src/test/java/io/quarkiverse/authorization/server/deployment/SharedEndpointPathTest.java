@@ -3,12 +3,12 @@ package io.quarkiverse.authorization.server.deployment;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.RestAssured;
 
 class SharedEndpointPathTest {
     @RegisterExtension
-    static final QuarkusUnitTest app = new QuarkusUnitTest()
+    static final QuarkusExtensionTest app = new QuarkusExtensionTest()
             .withApplicationRoot(ClientRegistrationTestApplication::baseApplication)
             .overrideConfigKey("quarkus.authorization-server.jwk-set-endpoint", "/oauth2/token");
 

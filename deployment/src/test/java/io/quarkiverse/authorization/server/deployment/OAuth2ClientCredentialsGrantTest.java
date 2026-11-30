@@ -31,7 +31,7 @@ import io.quarkiverse.authorization.server.runtime.grant.clientcredentials.web.C
 import io.quarkiverse.authorization.server.token.OAuth2TokenType;
 import io.quarkiverse.authorization.server.web.TokenGrantHandler;
 import io.quarkus.elytron.security.common.BcryptUtil;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 
@@ -41,7 +41,7 @@ class OAuth2ClientCredentialsGrantTest {
     private static final String TOKEN_PATH = "/machine/token";
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(
                     jar -> jar.addAsResource("privateKey.pem")
                             .addAsResource("publicKey.pem")

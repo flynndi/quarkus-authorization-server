@@ -2,9 +2,9 @@ package io.quarkiverse.authorization.server.deployment;
 
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class OAuthClientRegistrationOpenProactiveTest extends OAuthClientRegistrationOpenTestSupport {
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = OAuthClientRegistrationOpenTestSupport.application(true);
+    static final QuarkusExtensionTest unitTest = OAuthClientRegistrationOpenTestSupport.application(true);
 }

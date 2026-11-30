@@ -2,11 +2,11 @@ package io.quarkiverse.authorization.server.deployment;
 
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class AuthorizationInteractionTest extends AbstractAuthorizationInteractionTest {
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(jar -> AuthorizationInteractionTestSupport.application(jar, true));
 
     @org.junit.jupiter.api.Test

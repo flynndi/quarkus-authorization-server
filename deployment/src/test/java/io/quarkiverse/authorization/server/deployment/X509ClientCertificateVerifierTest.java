@@ -44,7 +44,7 @@ class X509ClientCertificateVerifierTest {
         this.jwks.set(ClientCertificateTestSupport.jwks("self-client", "self-ec"));
         this.vertx = Vertx.vertx();
         this.server = this.vertx.createHttpServer(new HttpServerOptions().setSsl(true)
-                .setPfxKeyCertOptions(new PfxOptions().setPath("mtls/server.p12").setPassword("password")))
+                .setKeyCertOptions(new PfxOptions().setPath("mtls/server.p12").setPassword("password")))
                 .requestHandler(request -> {
                     this.requests.incrementAndGet();
                     request.response().putHeader("Content-Type", "application/json")

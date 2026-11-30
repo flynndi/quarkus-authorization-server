@@ -12,12 +12,12 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 
 import io.quarkiverse.authorization.server.jose.jws.SignatureAlgorithm;
 import io.quarkiverse.authorization.server.runtime.token.AuthorizationServerKeyManager;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class EcSigningAlgorithmTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(jar -> jar.addClasses(NativeImageResourceAssertions.class,
                     NativeImageResourceAssertions.ResourcesVerifiedBuildItem.class)
                     .addAsResource("ecPrivateKey.pem")

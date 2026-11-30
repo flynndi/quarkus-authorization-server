@@ -17,11 +17,11 @@ import io.quarkiverse.authorization.server.dpop.DPoPReplayStore;
 import io.quarkiverse.authorization.server.jose.jws.SignatureAlgorithm;
 import io.quarkiverse.authorization.server.runtime.config.AuthorizationServerRuntimeConfig;
 import io.quarkiverse.authorization.server.runtime.dpop.DPoPProofVerifier;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class DPoPCompositionTest {
     @RegisterExtension
-    static final QuarkusUnitTest app = new QuarkusUnitTest()
+    static final QuarkusExtensionTest app = new QuarkusExtensionTest()
             .withApplicationRoot(jar -> jar.addClass(ApplicationReplayStore.class))
             .overrideConfigKey(
                     "quarkus.authorization-server.issuer", "https://issuer.example");

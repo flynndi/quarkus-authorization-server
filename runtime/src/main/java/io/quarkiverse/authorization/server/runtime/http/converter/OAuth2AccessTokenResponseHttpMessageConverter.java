@@ -7,13 +7,12 @@ import java.util.Map;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import io.quarkiverse.authorization.server.endpoint.OAuth2AccessTokenResponse;
 import io.quarkiverse.authorization.server.endpoint.OAuth2ParameterNames;
 import io.quarkiverse.authorization.server.token.OAuth2AccessToken;
 import io.vertx.core.http.HttpHeaders;
 import io.vertx.core.http.HttpServerResponse;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Writes an {@link OAuth2AccessTokenResponse} as an OAuth 2.0 JSON response.

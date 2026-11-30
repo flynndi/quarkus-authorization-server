@@ -28,7 +28,7 @@ import io.quarkiverse.authorization.server.model.ClientAuthenticationMethod;
 import io.quarkiverse.authorization.server.runtime.client.authentication.JwtClientAssertionAuthenticationRequest;
 import io.quarkiverse.authorization.server.settings.ClientSettings;
 import io.quarkus.elytron.security.common.BcryptUtil;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 
@@ -47,7 +47,7 @@ class PushedAuthorizationEndpointTest {
     OAuth2ServerFailureTestSupport.Authorizations failingAuthorizations;
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(jar -> AuthorizationInteractionTestSupport.application(jar, false)
                     .addClasses(ClientAssertionTestSupport.class, RegistrationScopePolicy.class,
                             OAuth2ServerFailureTestSupport.class, OAuth2ServerFailureTestSupport.Authorizations.class))

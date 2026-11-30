@@ -13,18 +13,17 @@ import jakarta.inject.Singleton;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.TextNode;
-
 import io.quarkiverse.authorization.server.jdbc.JdbcJsonCodec;
 import io.quarkiverse.authorization.server.jdbc.JdbcJsonValueAdapter;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.smallrye.common.annotation.Identifier;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.StringNode;
 
 class JdbcJsonCodecAdaptersTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(jar -> jar.addClasses(Value.class, ValueAdapter.class, SeparateCodecAdapter.class));
 
     @Inject
@@ -67,7 +66,7 @@ class JdbcJsonCodecAdaptersTest {
 
         @Override
         public JsonNode write(Value value) {
-            return TextNode.valueOf(value.value());
+            return StringNode.valueOf(value.value());
         }
 
         @Override

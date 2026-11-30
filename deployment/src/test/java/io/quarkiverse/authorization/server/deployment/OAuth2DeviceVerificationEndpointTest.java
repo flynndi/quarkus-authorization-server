@@ -40,7 +40,7 @@ import io.quarkiverse.authorization.server.token.OAuth2TokenType;
 import io.quarkiverse.authorization.server.token.OAuth2UserCode;
 import io.quarkus.security.identity.SecurityIdentity;
 import io.quarkus.security.runtime.QuarkusSecurityIdentity;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 
@@ -50,7 +50,7 @@ class OAuth2DeviceVerificationEndpointTest {
     private static final String DEVICE_VERIFICATION_PATH = "/device/activate";
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(
                     jar -> jar.addClasses(
                             LogoutTestApplication.class,

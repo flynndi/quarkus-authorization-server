@@ -15,12 +15,12 @@ import io.quarkiverse.authorization.server.authorization.OAuth2AuthorizationCons
 import io.quarkiverse.authorization.server.authorization.OAuth2AuthorizationService;
 import io.quarkiverse.authorization.server.client.InMemoryRegisteredClientRepository;
 import io.quarkiverse.authorization.server.client.RegisteredClientRepository;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 class AuthorizationServerStorageIsolationTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest().withEmptyApplication();
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest().withEmptyApplication();
 
     @Inject
     RegisteredClientRepository clients;

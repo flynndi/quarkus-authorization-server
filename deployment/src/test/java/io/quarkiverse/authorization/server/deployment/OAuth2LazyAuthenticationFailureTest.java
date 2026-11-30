@@ -10,7 +10,7 @@ import static org.hamcrest.Matchers.notNullValue;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 import io.restassured.http.Header;
 import io.restassured.http.Headers;
@@ -18,7 +18,7 @@ import io.restassured.http.Headers;
 /** Quarkus REST is present, but these OAuth endpoints remain native Vert.x handlers. */
 class OAuth2LazyAuthenticationFailureTest {
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(UserInfoTestApplication::application)
             .overrideConfigKey("quarkus.authorization-server.clients.client.authorization-grant-types",
                     "password,refresh_token,client_credentials")

@@ -9,16 +9,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import com.fasterxml.jackson.core.JsonFactory;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.StreamReadConstraints;
-import com.fasterxml.jackson.core.StreamReadFeature;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.cfg.JsonNodeFeature;
-import com.fasterxml.jackson.databind.json.JsonMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-
 import io.quarkiverse.authorization.server.authorization.OAuth2Authorization;
 import io.quarkiverse.authorization.server.endpoint.OAuth2AuthorizationRequest;
 import io.quarkiverse.authorization.server.oidc.session.SessionInformation;
@@ -29,6 +19,15 @@ import io.quarkiverse.authorization.server.settings.ConfigurationSettingNames;
 import io.quarkiverse.authorization.server.settings.OAuth2TokenFormat;
 import io.quarkiverse.authorization.server.settings.TokenSettings;
 import io.quarkus.security.identity.SecurityIdentity;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.StreamReadConstraints;
+import tools.jackson.core.StreamReadFeature;
+import tools.jackson.core.json.JsonFactory;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.cfg.JsonNodeFeature;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 /**
  * Explicit JSON contract for JDBC columns. Uses its own immutable mapper configuration and
@@ -143,7 +142,7 @@ public final class JdbcJsonCodec {
             // before JDBC can persist the document; this binds no domain objects or application adapters.
             this.mapper.readTree(json);
             return json;
-        } catch (JsonProcessingException exception) {
+        } catch (JacksonException exception) {
             throw new IllegalArgumentException("Unable to encode JDBC JSON " + kind, exception);
         }
     }
@@ -168,7 +167,7 @@ public final class JdbcJsonCodec {
                 }
             }
             return Collections.unmodifiableMap(result);
-        } catch (JsonProcessingException | RuntimeException exception) {
+        } catch (RuntimeException exception) {
             throw new IllegalArgumentException("Unable to decode JDBC JSON " + kind, exception);
         }
     }

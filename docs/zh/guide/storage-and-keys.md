@@ -90,6 +90,8 @@ codec 使用独立 mapper，显式读写 JSON tree。文档包含表示列用途
 
 扩展通过 `@Singleton` / `@DefaultBean` 提供默认 codec，并收集应用的 `@Default JdbcJsonValueAdapter<?>` CDI Bean；按上面的示例把注入的 codec 传给两个仓储。纯 Java 场景仍可使用原有构造器获得默认 codec，自定义类型则显式传入 `new JdbcJsonCodec(adapters)`。应用 producer 可以覆盖默认装配，不再提供 `setObjectMapper()` 入口，也不修改应用的全局 Jackson 配置。带 `@Identifier` 等自定义 qualifier 的 Bean 留给应用显式装配，不进入默认 codec。adapter ID 使用 `custom:` 前缀，重复 ID/Java 类型及覆盖内置类型的注册会被拒绝。adapter 只能返回普通 JSON tree，不能返回 Jackson POJO node。未知类型、非法协议字段、重复 JSON key 和过深嵌套都会明确失败。`nbf` 必须恢复为 `Instant`，保留 token 的未生效检查。
 
+升级到 Quarkus 4 时，将自定义 `JdbcJsonValueAdapter` 实现中的 Jackson 2 `JsonNode` 导入改为 `tools.jackson.databind.JsonNode`，再重新编译。沿用原有的 adapter 类型 ID 和 JSON 结构，即可继续读取已存储的值。
+
 codec 在返回编码结果前，使用读取端的同一个私有 mapper 解析最终 JSON，让数字、字符串和字段名长度等 Jackson 限制在持久化前生效；每份写入文档会增加一次 JSON 解析，不调用应用 adapter 的读取逻辑。
 
 codec 不读取原有携带 Java 类型信息的 JSON，接入本次改动时需重建可丢弃的开发数据；扩展不会自动迁移或删除现有记录。四类列的固定样本位于 [`runtime/src/test/resources/jdbc-json`](https://github.com/flynndi/quarkus-authorization-server/tree/main/runtime/src/test/resources/jdbc-json)。

@@ -1,5 +1,5 @@
 [versions]
-quarkus = "3.33.3.1"
+quarkus = "4.0.1"
 vanniktech-maven-publish = "0.36.0"
 spotless = "8.10.2"
 eclipse-formatter = "4.35"
@@ -20,11 +20,11 @@ quarkus-devui-deployment-spi = { module = "io.quarkus:quarkus-devui-deployment-s
 quarkus-devui-deployment = { module = "io.quarkus:quarkus-devui-deployment" }
 quarkus-elytron-security-common = { module = "io.quarkus:quarkus-elytron-security-common" }
 quarkus-elytron-security-common-deployment = { module = "io.quarkus:quarkus-elytron-security-common-deployment" }
-quarkus-junit5-internal = { module = "io.quarkus:quarkus-junit5-internal" }
+quarkus-junit-internal = { module = "io.quarkus:quarkus-junit-internal" }
 quarkus-jackson = { module = "io.quarkus:quarkus-jackson" }
 quarkus-jackson-deployment = { module = "io.quarkus:quarkus-jackson-deployment" }
 quarkus-jdbc-h2 = { module = "io.quarkus:quarkus-jdbc-h2" }
-quarkus-junit5 = { module = "io.quarkus:quarkus-junit5" }
+quarkus-junit = { module = "io.quarkus:quarkus-junit" }
 quarkus-oidc = { module = "io.quarkus:quarkus-oidc" }
 quarkus-rest-jackson = { module = "io.quarkus:quarkus-rest-jackson" }
 quarkus-rest-jackson-deployment = { module = "io.quarkus:quarkus-rest-jackson-deployment" }

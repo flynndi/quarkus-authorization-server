@@ -47,7 +47,8 @@ public final class OAuth2AuthorizationEndpointHandler implements Handler<Routing
     private final AuthorizationConsentProcessor authorizationConsentProcessor;
     private final OAuth2AuthorizationConsentPage authorizationConsentPage;
     private final OAuth2ErrorAuthenticationFailureHandler authenticationFailureHandler;
-    private final HttpAuthenticator httpAuthenticator;
+    // Resolve the authenticator at challenge time, after Quarkus has initialized the authentication mechanisms.
+    private final Instance<HttpAuthenticator> httpAuthenticator;
     private final ProtocolExecutor executor;
 
     private final OidcSessionManager sessionManager;
@@ -57,7 +58,7 @@ public final class OAuth2AuthorizationEndpointHandler implements Handler<Routing
             AuthorizationRequestProcessor authorizationRequestProcessor,
             AuthorizationConsentProcessor authorizationConsentProcessor,
             OAuth2AuthorizationConsentPage authorizationConsentPage,
-            HttpAuthenticator httpAuthenticator,
+            Instance<HttpAuthenticator> httpAuthenticator,
             OAuth2ErrorHttpMessageConverter errorResponseConverter,
             ProtocolExecutor executor,
             Instance<OidcSessionManager> sessionManagers) {
@@ -86,7 +87,7 @@ public final class OAuth2AuthorizationEndpointHandler implements Handler<Routing
         // explicitly as well, so Form cookies work with quarkus.http.auth.proactive=false.
         QuarkusHttpUser.getSecurityIdentity(context, null).subscribe().with(identity -> {
             if (identity != null)
-                context.setUser(new QuarkusHttpUser(identity));
+                QuarkusHttpUser.setUser(context, new QuarkusHttpUser(identity));
             this.handleRequest(context);
         }, context::fail);
     }
@@ -98,7 +99,7 @@ public final class OAuth2AuthorizationEndpointHandler implements Handler<Routing
                 SecurityIdentity principal = user.getSecurityIdentity();
                 SessionInformation session = this.sessionManager.getSessionInformation(context, principal);
                 if (session != null) {
-                    context.setUser(
+                    QuarkusHttpUser.setUser(context,
                             new QuarkusHttpUser(
                                     QuarkusSecurityIdentity.builder(principal)
                                             .addAttribute(
@@ -167,7 +168,7 @@ public final class OAuth2AuthorizationEndpointHandler implements Handler<Routing
                     .putHeader(HttpHeaders.LOCATION, location).end();
             return;
         }
-        this.httpAuthenticator.sendChallenge(context).subscribe().with(challenged -> {
+        this.httpAuthenticator.get().sendChallenge(context).subscribe().with(challenged -> {
             if (!context.response().ended())
                 context.response().end();
         }, context::fail);

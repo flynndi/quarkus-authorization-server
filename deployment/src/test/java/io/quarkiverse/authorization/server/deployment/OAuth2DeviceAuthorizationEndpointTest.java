@@ -33,7 +33,7 @@ import io.quarkiverse.authorization.server.runtime.grant.devicecode.web.OAuth2De
 import io.quarkiverse.authorization.server.token.OAuth2DeviceCode;
 import io.quarkiverse.authorization.server.token.OAuth2TokenType;
 import io.quarkiverse.authorization.server.token.OAuth2UserCode;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 
@@ -44,7 +44,7 @@ class OAuth2DeviceAuthorizationEndpointTest {
     private static final String DEVICE_PATH = "/device/authorize";
 
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .withApplicationRoot(
                     jar -> jar.addAsResource(
                             new StringAsset(

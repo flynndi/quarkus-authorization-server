@@ -4,6 +4,7 @@ import java.security.cert.Certificate;
 import java.security.cert.X509Certificate;
 
 import javax.net.ssl.SSLPeerUnverifiedException;
+import javax.net.ssl.SSLSession;
 
 import jakarta.inject.Singleton;
 
@@ -23,9 +24,12 @@ public final class X509ClientCertificateAuthenticationConverter
     public X509ClientCertificateAuthenticationRequest convert(RoutingContext context) {
         if (!context.request().isSSL())
             return null;
+        SSLSession session = context.request().sslSession();
+        if (session == null)
+            return null;
         Certificate[] certificates;
         try {
-            certificates = context.request().sslSession().getPeerCertificates();
+            certificates = session.getPeerCertificates();
         } catch (SSLPeerUnverifiedException exception) {
             return null;
         }
